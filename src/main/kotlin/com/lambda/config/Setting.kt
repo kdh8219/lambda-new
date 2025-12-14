@@ -118,7 +118,7 @@ abstract class SettingCore<T : Any>(
 			executeWithResult {
 				val valueString = value().value()
 				val parsed = try {
-					JsonParser.parseString("\"$valueString\"")
+					JsonParser.parseString(valueString  )
 				} catch (_: Exception) {
 					return@executeWithResult failure("$valueString is not a valid JSON string.")
 				}
